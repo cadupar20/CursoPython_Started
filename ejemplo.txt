@@ -1,0 +1,4 @@
+Un archivo de texto plano (generalmente .txt) contiene caracteres alfanuméricos puros sin formato como negritas o fuentes. 
+
+Puedes crearlo o editarlo rápidamente desde tu computadora o celular usando programas predeterminados como el Bloc de notas en 
+Windows o TextEdit en macOS, y es ideal para almacenar datos de forma universal.

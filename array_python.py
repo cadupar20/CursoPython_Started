@@ -1,0 +1,292 @@
+"""
+Este ejemplo es para aprender a crear un array en python.
+
+No requiere el uso de librerias externas para crear un array
+
+Se utiliza un array de 3 dimensiones de una lista anidada (Python Lists (Nested Lists))
+"""
+#The most basic way to create a 3D array is using nested lists in Python
+
+# Creating a 3D array (2x3x4) using nested lists
+my_3d_array = [
+    [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+    [[13, 14, 15, 16], [17, 18, 19, 20], [21, 22, 23, 24]]
+]
+
+# En este ejemplo se imprimer la posiciones de la matriz 3D 2x3x4
+# que valor es en la posiciones [0][1][2] en la matriz?
+
+# Accessing elements
+print(my_3d_array[0][1][2]) # Output: 7
+
+
+"""
+Hora incorporo el uso de numpy para crear un array 3D
+
+"""
+import numpy as np
+
+# Creating a 3D array (2x3x4) using numpy
+mi_3d_array = np.array([
+    [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]],
+    [[13, 14, 15, 16], [17, 18, 19, 20], [21, 22, 23, 24]]
+])
+
+#Acceso a los elementos
+print(mi_3d_array[0][1][2]) # Output: 7
+
+print(mi_3d_array[0, 1, 2]) # Output: 7
+
+# Creating a 2D array
+arr = np.array([[1,2,3,4,5], [6,7,8,9,10]])
+
+# Acceso a la 5ta posiciones de la 2da fila
+print('5to elemento de la 2da fila: ', arr[1, 4]) # Output: 10
+
+
+#Creating a 3D array
+arr1 = np.array([[[1, 2, 3], [4, 5, 6]], 
+                [[7, 8, 9], [10, 11, 12]]])
+
+# Acceso al 3er elemento del 2do array de la 1ra matriz
+print('3er elemento del 2do array de la 1ra matriz: ',arr1[0, 1, 2]) # Output: 6
+
+
+arr = np.array([[1,2,3,4,5], [6,7,8,9,10]])
+
+# Acceso al ultimo elemento del 2do array
+print('Ultimo elemento del 2do array: ', arr[1, -1])
+
+
+arr = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+
+# Acceso al 1er elemento de la 2da matriz, de a la 2da fila
+print("1er elemento de la 2da matriz, de a la 2da fila: ",arr[1, 1, 0])
+
+
+arr = np.array([[[1, 2, 3], [4, 5, 6]], [[1, 2, 3], [4, 5, 6]]])
+
+# Array 3D de 2x2x3
+print(arr)
+
+arr = np.array([[[1, 2, 3], [4, 5, 6]], [[7, 8, 9], [10, 11, 12]]])
+
+# Array 3D de 2x2x3
+print(arr)
+
+# Acceso al 2do elemento de la 2da matriz, de la 2da fila
+print (arr[1,1,1]) # Output: 11
+
+# Dimensiones del array arr
+print (f"Dimension del array: {arr}: ",arr.ndim)
+
+a = np.array(42)
+b = np.array([1, 2, 3, 4, 5])
+c = np.array([[1, 2, 3], [4, 5, 6]])
+d = np.array([[[1, 2, 3], [4, 5, 6]], [[1, 2, 3], [4, 5, 6]]])
+
+# Dimensiones de cada Array
+print(a.ndim)
+print(b.ndim)
+print(c.ndim)
+print(d.ndim)
+
+#Create an array with 5 dimensions and verify that it has 5 dimensions:
+arr = np.array([1, 2, 3, 4], ndmin=5)
+
+print(arr)
+print('numbero de dimensiones :', arr.ndim)
+
+# Array slicing
+arr = np.array([1, 2, 3, 4, 5, 6, 7])
+
+# Corte elementos del índice 1 al índice 5 de la siguiente matriz:
+print(arr[1:5])
+
+
+arr = np.array([1, 2, 3, 4, 5, 6, 7])
+
+# Cortar elementos desde el índice 4 hasta el final de la matriz:
+print(arr[4:])
+
+arr = np.array([1, 2, 3, 4, 5, 6, 7])
+
+# Corte desde el índice 3 desde el final hasta el índice 1 desde el final:
+print(arr[-3:-1])
+
+
+arr = np.array([1, 2, 3, 4, 5, 6, 7])
+
+# Devuelve todos los demás elementos del índice 1 al índice 5:
+print(arr[1:5:2])
+
+arr = np.array([1, 2, 3, 4, 5, 6, 7])
+
+# Devuelve todos los demás elementos de toda la matriz:
+print(arr[::1]) #[ 1  2  3  4  5  6  7  8  9 10 11 12 13 14]
+
+# Devuelve saltando una posiciones:
+print(arr[::2]) #[ 1  3  5  7  9 11 13]
+
+# Devuelve saltando 3 posiciones:
+print(arr[::3]) #[ 1  4  7 10 13]
+
+arr1 = np.array([10, 15, 20, 25, 30, 35, 40])
+print(arr1[::2]) # Output: [10 20 30 40] Saltando 2 posiciones
+
+
+arr = np.array([[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]])
+
+# Devuelve desde el segundo elemento, corte los elementos del índice 1 al índice 4 (no incluido):
+print(arr[1, 1:4]) #[7 8 9]
+
+
+arr = np.array([[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]])
+
+# Devuelve los elementos del índice 0 y 1
+print(arr[0:2, 2]) #[3 8]
+
+arr = np.array([[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]])
+
+# devuelve los elementos de 2 posicion a 4ta poscion, de la 1ra y 2da fila
+print(arr[0:2, 1:4]) #[[2 3 4],[7 8 9]]
+
+# devuelve los elementos de 2 posicion a 5ta posicion, de la 1ra y 2da fila
+print(arr[0:2, 1:5]) #[[2 3 4 5],[7 8 9 10]]
+
+
+arr = np.array([10, 15, 20, 25, 30, 35, 40])
+# devuelve los elementos del array desde la posicion 2 hasta el final la 5ta posicion, imprimiendo solo los impares
+print(arr[1:4:2]) #[15 25]
+# devuelve los elementos del array desde la posicion 2 hasta el final la 6ta posicion, imprimiendo solo los impares
+print(arr[1:6:2]) #[15 25 35]
+# devuelve los elementos del array desde la posicion 2 hasta el final la 6ta posicion, imprimiendo 
+print(arr[1:6:1]) #[15 20 25 30 35]
+
+
+arr = np.array([1, 2, 3, 4, 5, 4, 4])
+
+# Encuentre los índices donde los valores son 4:
+x = np.where(arr == 4)
+print(f'donde encuentro el numero 4 dentro del array? {arr}, posiciones',x) # Output: (array([3, 5, 6]),)
+
+
+arr = np.array([1, 2, 3, 4])
+print(arr.dtype) # Output: int64
+
+arr = np.array(['apple', 'banana', 'cherry'])
+print(arr.dtype) # Output: <U6
+
+arr = np.array([1, 2, 3, 4], dtype='S')
+print(arr)
+print(arr.dtype) # Output: |S1
+
+arr = np.array([1, 2, 3, 4], dtype='i4')
+print(arr)
+print(arr.dtype) # Output: int32
+
+arr = np.array([1.1, 2.1, 3.1])
+newarr = arr.astype('i')
+print(newarr) # Output: [1 2 3]
+print(newarr.dtype) # Output: int32
+
+
+arr = np.array([10, 14, 93, 41, 8, 7])
+# Encuentre los índices donde los valores son impares:
+x = np.where(arr%2 == 1)
+print(x) #Output: (array([2, 3, 5]),)
+
+
+arr = np.array([10, 14, 93, 41, 8, 7])
+# Encuentre los índices donde los valores son pares:
+x = np.where(arr%2 == 0)
+print(x) #Output: (array([0, 1, 3, 4, 6]),)
+
+
+arr = np.array([6, 7, 8, 9])
+# Encuentre los índices donde se debe insertar el valor 7:
+x = np.searchsorted(arr, 7)
+print(x) #Output: 1
+
+arr = np.array([6, 7, 8, 9])
+# Encuentre los índices donde se debe insertar el valor 7 iniciando desde la derecha:
+x = np.searchsorted(arr, 7, side='right')
+print(x) #Output: 2
+
+arr = np.array([1, 3, 5, 7])
+# Encuentra 
+x = np.searchsorted(arr, [2, 4, 6])
+print(x) # output: [1 2 3]
+
+arr = np.array([3, 2, 0, 1])
+print(np.sort(arr)) # Sort the array
+
+arr = np.array(['banana', 'cherry', 'apple'])
+print(np.sort(arr)) # Sort the array alfabeticamente
+
+arr = np.array([[3, 2, 4], [5, 0, 1]])
+print(np.sort(arr)) # Sort the array de 2 dimensiones
+
+
+arr = np.array([41, 42, 43, 44])
+
+filter_arr = arr > 42
+
+newarr = arr[filter_arr]
+
+print(filter_arr) # Output: [False False  True  True]
+print(newarr) # Output: [43 44]
+
+
+arr = np.array([1, 2, 3, 4, 5, 6, 7])
+
+# Encuentre los índices donde los valores son pares:
+filter_arr = arr % 2 == 0
+
+newarr = arr[filter_arr]
+
+print(filter_arr) # Output: [ True False  True False  True False  True]
+print(newarr) # Output: [2 4 6]
+
+# Generar un numero aleatorio
+from numpy import random
+
+
+x = random.randint(100)
+print(x) # Output: random number between 0 and 100
+
+
+x = random.rand() # Output: random float number between 0 and 1
+print(x)
+
+x=random.randint(100, size=(5))
+print(x) # Example: [45  7  3  2  5]
+
+x = random.randint(100, size=(3, 5))
+print(x)
+"""
+[[90 99 11 30 34] 
+ [66 40 63 36 37] 
+ [63 35 89 51 58]]
+"""
+
+x = random.rand(5)
+print(x) # Output example: [0.5815334 0.1170553 0.2291504 0.1775694 0.3252015]
+
+# Elija un elemento aleatorio entre 3, 5, 7 y 9
+x = random.choice([3, 5, 7, 9])
+print(x) #Output choice example: 7
+
+
+# Elije numeros aleatorios entre 3, 5, 7 y 9 para un array de 3x5
+x = random.choice([3, 5, 7, 9], size=(3, 5))
+print(x)
+"""
+[[5 9 7 5 9] 
+ [3 7 7 9 7] 
+ [3 7 9 9 5]]
+ """
+
+arr = np.array([-1, 0, 1])
+newarr = arr.astype(bool)
+print(newarr) # Output: [ True False  True]

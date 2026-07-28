@@ -1,0 +1,36 @@
+Procesadas 44 palabras en total.
+25 palabras unicas encontradas.
+Datos guardados en la base de datos: 'palabras.db'
+
+--- VERIFICACION DE BASE DE DATOS ---
+Total de palabras unicas en BD: 25
+
+Palabra              Cantidad
+------------------------------
+hola                 5
+mundo                5
+es                   3
+de                   3
+se                   3
+este                 2
+texto                2
+palabras             2
+python               2
+y                    2
+un                   1
+ejemplo              1
+contiene             1
+que                  1
+repiten              1
+nuevo                1
+genial               1
+poderoso             1
+las                  1
+cuentan              1
+almacenan            1
+en                   1
+la                   1
+base                 1
+datos                1
+
+✓ Script ejecutado correctamente!
