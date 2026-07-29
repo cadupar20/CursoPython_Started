@@ -267,17 +267,22 @@ print(mi_3d_array[0, 1, 2])    # Output: 7 (sintaxis alternativa)
 | **Creación de arrays** | `np.array([...])` | Arrays 1D, 2D y 3D desde listas de Python |
 | **Acceso a elementos** | `arr[0, 1, 2]` | Acceso por coordenadas en múltiples dimensiones |
 | **Índices negativos** | `arr[1, -1]` | Acceso desde el final del array |
-| **Dimensiones** | `arr.ndim` | Consultar el número de dimensiones de un array |
+| **Dimensiones (`ndim`)** | `arr.ndim` | Consultar el número de dimensiones de un array |
+| **Forma del array (`shape`)** | `arr.shape` | Obtener las dimensiones del array como tupla (filas, columnas) |
 | **Crear con `ndmin`** | `np.array([...], ndmin=5)` | Forzar un número específico de dimensiones |
 | **Slicing (rebanado)** | `arr[1:5]`, `arr[1:5:2]` | Extraer porciones del array con paso |
 | **Slicing en 2D** | `arr[0:2, 1:4]` | Rebanado en arrays multidimensionales |
 | **Tipos de datos (`dtype`)** | `arr.dtype`, `astype('i')` | Ver y convertir el tipo de los elementos |
+| **Copia vs Vista** | `arr.copy()`, `arr.view()` | Copia independiente vs vista que refleja cambios del original |
+| **Redimensionar (`reshape`)** | `arr.reshape(4, 3)` | Cambiar la forma de un array sin modificar sus datos |
+| **Iteración** | `for x in arr:` | Recorrer elementos de arrays multidimensionales |
 | **Búsqueda condicional** | `np.where(arr == 4)` | Encontrar índices que cumplen una condición |
 | **Búsqueda ordenada** | `np.searchsorted(arr, 7)` | Encontrar posición de inserción en array ordenado |
 | **Ordenamiento** | `np.sort(arr)` | Ordenar arrays de 1D y 2D |
 | **Filtros** | `arr[arr > 42]` | Filtrar elementos por condición booleana |
 | **Números aleatorios** | `random.randint()`, `random.rand()`, `random.choice()` | Generación de enteros, flotantes y elecciones aleatorias |
 | **Selección con probabilidades** | `random.choice([...], p=[0.2, 0.8])` | Elección aleatoria con distribución de probabilidad personalizada |
+| **Distribución Normal** | `random.normal(loc=1, scale=2, size=(2, 3))` | Generar valores con distribución normal (campana de Gauss) |
 | **Conversión a booleano** | `astype(bool)` | Convertir array numérico a booleanos |
 
 ## 🔹 Ejemplos de código extraídos del archivo
@@ -299,7 +304,7 @@ arr = np.array([[1,2,3,4,5], [6,7,8,9,10]])
 print('Último elemento del 2do array: ', arr[1, -1])  # Output: 10
 ```
 
-### Dimensiones del array
+### Dimensiones del array (`ndim`)
 
 ```python
 a = np.array(42)                                    # 0 dimensiones
@@ -320,6 +325,29 @@ arr = np.array([1, 2, 3, 4], ndmin=5)
 print(arr)
 print('número de dimensiones:', arr.ndim)  # 5
 ```
+
+### Forma del array (`shape`)
+
+El atributo `.shape` devuelve una **tupla** que representa las dimensiones del array. Te dice cuántos elementos tiene cada eje (filas, columnas, etc.).
+
+```python
+arr = np.array([[1, 2, 3, 4], [5, 6, 7, 8]])
+print(arr.shape)  # (2, 4) → 2 filas, 4 columnas
+
+a = np.array([1, 2, 3, 4, 5])
+print(a.shape)  # (5,) → 1 dimensión, 5 elementos
+
+b = np.array([[1, 2, 3], [4, 5, 6]])
+print(b.shape)  # (2, 3) → 2 filas, 3 columnas
+
+c = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+print(c.shape)  # (2, 2, 2) → 2 matrices, 2 filas, 2 columnas
+```
+
+**¿Para qué sirve `shape`?**
+- Conocer la estructura del array antes de operar con él.
+- Verificar que las dimensiones coincidan para operaciones como multiplicación de matrices.
+- Combinarlo con `.reshape()` para reorganizar datos.
 
 ### Slicing (rebanado) en 1D
 
@@ -368,6 +396,82 @@ arr = np.array([1.1, 2.1, 3.1])
 newarr = arr.astype('i')
 print(newarr)       # [1 2 3]
 print(newarr.dtype) # int32
+```
+
+### Copia vs Vista de un array
+
+**Copia (`copy()`):** Crea un array independiente. Las modificaciones en el original NO afectan a la copia.
+
+```python
+arr = np.array([1, 2, 3, 4, 5])
+x = arr.copy()
+arr[0] = 42
+
+print(arr)  # [42  2  3  4  5]
+print(x)    # [ 1  2  3  4  5]  ← No se modifica
+```
+
+**Vista (`view()`):** Crea una vista que "espeja" el array original. Las modificaciones en el original SÍ afectan a la vista.
+
+```python
+arr = np.array([1, 2, 3, 4, 5])
+x = arr.view()
+arr[0] = 42
+
+print(arr)  # [42  2  3  4  5]
+print(x)    # [42  2  3  4  5]  ← Se modifica junto con el original
+```
+
+### Redimensionar un array con `reshape()`
+
+Permite cambiar la forma de un array sin modificar sus datos. La cantidad total de elementos debe mantenerse.
+
+```python
+arr = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])  # 12 elementos
+
+# Redimensionar a 4 filas × 3 columnas
+newarr = arr.reshape(4, 3)
+print(newarr)
+# [[ 1  2  3]
+#  [ 4  5  6]
+#  [ 7  8  9]
+#  [10 11 12]]
+
+# Redimensionar a 2 matrices × 3 filas × 2 columnas
+newarr1 = arr.reshape(2, 3, 2)
+print(newarr1)
+# [[[ 1  2]
+#   [ 3  4]
+#   [ 5  6]]
+#  [[ 7  8]
+#   [ 9 10]
+#   [11 12]]]
+
+# Redimensionar de 2D a 1D con reshape(-1)
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+newarr = arr.reshape(-1)
+print(newarr)  # [1 2 3 4 5 6]
+```
+
+### Iteración en arrays multidimensionales
+
+```python
+arr = np.array([[[1, 2, 3], [4, 5, 6]], [[7, 8, 9], [10, 11, 12]]])
+
+# Itera sobre las matrices 2D
+for x in arr:
+    print(x)
+# [[1 2 3]
+#  [4 5 6]]
+# [[7 8 9]
+#  [10 11 12]]
+
+# Itera sobre cada elemento individual con bucles anidados
+for x in arr:
+    for y in x:
+        for z in y:
+            print(z)
+# 1 2 3 4 5 6 7 8 9 10 11 12
 ```
 
 ### Búsqueda condicional con `np.where`
@@ -446,6 +550,29 @@ x = random.choice([3, 5, 7, 9], size=(3, 5))  # Array 2D de 3×5 con elecciones 
 x = np.random.choice([0, 1], size=(2, 3))  # Array 2D de 2×3 con valores 0 o 1
 x = np.random.choice(['red', 'green'], size=3, p=[0.2, 0.8])  # 3 elecciones con 20% y 80% de probabilidad
 x = np.random.choice(['red', 'green'], size=(2, 3), p=[0.2, 0.8])  # Array 2D de 2×3 con probabilidades
+```
+
+### Distribución Normal (`random.normal`)
+
+Genera valores aleatorios que siguen una **distribución normal** (campana de Gauss). Parámetros:
+- `loc`: media (donde está el pico de la campana)
+- `scale`: desviación estándar (qué tan plana es la distribución)
+- `size`: forma del array resultante
+
+```python
+from numpy import random
+
+# Distribución normal con media=1, desviación=2, tamaño 2×3
+x = random.normal(loc=1, scale=2, size=(2, 3))
+print(x)
+# [[ 2.33  2.36 -1.64]
+#  [-0.41  1.45 -0.74]]
+
+# Distribución normal estándar (media=0, desviación=1)
+x = random.normal(size=(2, 3))
+print(x)
+# [[ 0.86  1.84  0.86]
+#  [-0.49 -1.60 -1.96]]
 ```
 
 ### Conversión a booleano

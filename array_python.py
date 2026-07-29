@@ -235,22 +235,130 @@ print(np.sort(arr)) # Sort the array alfabeticamente
 arr = np.array([[3, 2, 4], [5, 0, 1]])
 print(np.sort(arr)) # Sort the array de 2 dimensiones
 
+# Copiar un array
+import numpy as np
+arr = np.array([1, 2, 3, 4, 5])
+x = arr.copy() # Output: [1 2 3 4 5]
+arr[0] = 42 # Modifica el 1er elemento
+print(arr)
+print(x)
+
+# Vista de un array
+import numpy as np
+arr = np.array([1, 2, 3, 4, 5])
+x = arr.view() # Hace un vista del array (espeja el array)
+arr[0] = 42 # Modifica el 1er elemento
+
+print(arr)
+print(x)
+"""Salida:
+[42 2 3 4 5]
+[42 2 3 4 5]
+"""
+
+# Obtener las dimensiones de los arrays
+# con shape podes conocer la estructura del array, saber cuántas filas, columnas o dimensiones tiene antes de operar con él
+import numpy as np
+arr = np.array([[1, 2, 3, 4], [5, 6, 7, 8]])
+print(arr.shape) # Output: (2, 4) son las dimensiones del array en tupla
+
+a = np.array([1, 2, 3, 4, 5])
+print(a.shape)  # (5,) → 1 dimensión, 5 elementos
+
+b = np.array([[1, 2, 3], [4, 5, 6]])
+print(b.shape)  # (2, 3) → 2 filas, 3 columnas
+
+c = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+print(c.shape)  # (2, 2, 2) → 2 matrices, 2 filas, 2 columnas
+
+# Redimensionar un array
+import numpy as np
+arr = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) # 12 elementos de 1 dimension
+newarr = arr.reshape(4, 3) # Redimensiona el array a 4 filas y 3 columnas (cambia el tamaño del array 4x3)
+print(newarr)
+"""Salida:
+[[ 1  2  3]
+ [ 4  5  6]
+ [ 7  8  9]
+ [10 11 12]]
+"""
+# Otros ejemplo de Redimensionar un array con Reshape
+newarr1 = arr.reshape(2, 3, 2) # Redimensiona el array a 2 matrices de 3 filas y 2 columnas
+print(newarr1)
+"""Salida:
+[[[ 1  2]
+  [ 3  4]
+  [ 5  6]]
+
+ [[ 7  8]
+  [ 9 10]
+  [11 12]]]
+"""
+
+arr1 = np.array([1, 2, 3, 4, 5, 6, 7, 8]) # 8 elementos
+newarr2 = arr1.reshape(4, 2) # Redimensiona el array a 4 filas y 2 columnas
+print(newarr2)
+"""Salida:
+[[1 2]
+ [3 4]
+ [5 6]
+ [7 8]]
+"""
+
+arr = np.array([[1, 2, 3], [4, 5, 6]]) # 2 filas y 3 columnas
+newarr = arr.reshape(-1) # Redimensiona el array a 1 dimension
+print(newarr)
+"""Salida:
+[1 2 3 4 5 6]
+"""
+
+import numpy as np
+arr = np.array([[[1, 2, 3], [4, 5, 6]], [[7, 8, 9], [10, 11, 12]]]) # 2 matrices de 2 filas y 3 columnas
+
+# Acceder a los elementos del array
+for x in arr:
+  print(x)
+"""Salida:
+[[1 2 3]
+ [4 5 6]]
+[[7 8 9]
+ [10 11 12]]
+"""
+
+# Acceder a los elementos del array
+for x in arr:
+  for y in x:
+    for z in y:
+      print(z)
+"""Salida:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+"""
+
 # Definir un array de 4 elementos:
 arr = np.array([41, 42, 43, 44])
-
 # Encuentre los índices donde los valores son mayores a 42
 filter_arr = arr > 42 # Asigna valores booleanos a un array cuando el valor es mayor a 42 es True, de lo contrario es False
 # Generar un nuevo array con los elementos filtrados
 newarr = arr[filter_arr]
 
-# Imprimir los indicesel array filtrado
+# Imprimir los indices array filtrado
 print(filter_arr) # Output: [False False  True  True]
 # Imprimir el array filtrado con los valores mayores a 42
 print(newarr) # Output: [43 44]
 
 # Definir un array de 7 elementos:
 arr = np.array([1, 2, 3, 4, 5, 6, 7])
-
 # Encuentre los índices donde los valores son pares:
 filter_arr = arr % 2 == 0
 # Generar un nuevo array con los elementos filtrados
@@ -350,3 +458,10 @@ print(x)
  [-0.49221627 -1.59730506 -1.95706239]]
  """
  
+import numpy as np
+arr = np.array([[3, 2, 4], [5, 0, 1]]) # Array de 2x3
+print(np.sort(arr)) # Sort the array
+"""Salida:
+[[2 3 4]
+ [0 1 5]]
+"""
