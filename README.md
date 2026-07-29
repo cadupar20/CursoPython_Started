@@ -277,6 +277,7 @@ print(mi_3d_array[0, 1, 2])    # Output: 7 (sintaxis alternativa)
 | **Ordenamiento** | `np.sort(arr)` | Ordenar arrays de 1D y 2D |
 | **Filtros** | `arr[arr > 42]` | Filtrar elementos por condición booleana |
 | **Números aleatorios** | `random.randint()`, `random.rand()`, `random.choice()` | Generación de enteros, flotantes y elecciones aleatorias |
+| **Selección con probabilidades** | `random.choice([...], p=[0.2, 0.8])` | Elección aleatoria con distribución de probabilidad personalizada |
 | **Conversión a booleano** | `astype(bool)` | Convertir array numérico a booleanos |
 
 ## 🔹 Ejemplos de código extraídos del archivo
@@ -329,6 +330,13 @@ print(arr[4:])       # [5 6 7]
 print(arr[-3:-1])    # [5 6]
 print(arr[1:5:2])    # [2 4]
 print(arr[::2])      # [1 3 5 7]
+
+# Slicing con diferentes pasos
+arr1 = np.array([10, 15, 20, 25, 30, 35, 40])
+print(arr1[::2])     # [10 20 30 40] (saltando 2 posiciones)
+print(arr[1:4:2])    # [2 4] (desde índice 1 al 4, paso 2)
+print(arr[1:6:2])    # [2 4 6] (desde índice 1 al 6, paso 2)
+print(arr[1:6:1])    # [2 3 4 5 6] (desde índice 1 al 6, paso 1)
 ```
 
 ### Slicing en 2D
@@ -338,6 +346,7 @@ arr = np.array([[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]])
 print(arr[1, 1:4])     # [7 8 9]
 print(arr[0:2, 2])     # [3 8]
 print(arr[0:2, 1:4])   # [[2 3 4] [7 8 9]]
+print(arr[0:2, 1:5])   # [[2 3 4 5] [7 8 9 10]] (columnas 1 a 4)
 ```
 
 ### Tipos de datos (`dtype`)
@@ -345,6 +354,15 @@ print(arr[0:2, 1:4])   # [[2 3 4] [7 8 9]]
 ```python
 arr = np.array([1, 2, 3, 4])
 print(arr.dtype)  # int64
+
+arr = np.array(['apple', 'banana', 'cherry'])
+print(arr.dtype)  # <U6 (tipo string Unicode)
+
+arr = np.array([1, 2, 3, 4], dtype='S')
+print(arr.dtype)  # |S1 (tipo string byte)
+
+arr = np.array([1, 2, 3, 4], dtype='i4')
+print(arr.dtype)  # int32
 
 arr = np.array([1.1, 2.1, 3.1])
 newarr = arr.astype('i')
@@ -362,6 +380,9 @@ print(x)  # (array([3, 5, 6]),)
 arr = np.array([10, 14, 93, 41, 8, 7])
 x = np.where(arr % 2 == 1)
 print(x)  # (array([2, 3, 5]),) → índices de los impares
+
+x = np.where(arr % 2 == 0)
+print(x)  # (array([0, 1, 4]),) → índices de los pares
 ```
 
 ### Búsqueda ordenada con `np.searchsorted`
@@ -420,6 +441,11 @@ x = random.randint(100, size=(3, 5))  # Array 2D de 3×5 enteros aleatorios
 x = random.rand(5)               # Array 1D de 5 flotantes aleatorios
 x = random.choice([3, 5, 7, 9])  # Elige un elemento aleatorio de la lista
 x = random.choice([3, 5, 7, 9], size=(3, 5))  # Array 2D de 3×5 con elecciones aleatorias
+
+# Selección aleatoria con probabilidades personalizadas
+x = np.random.choice([0, 1], size=(2, 3))  # Array 2D de 2×3 con valores 0 o 1
+x = np.random.choice(['red', 'green'], size=3, p=[0.2, 0.8])  # 3 elecciones con 20% y 80% de probabilidad
+x = np.random.choice(['red', 'green'], size=(2, 3), p=[0.2, 0.8])  # Array 2D de 2×3 con probabilidades
 ```
 
 ### Conversión a booleano
