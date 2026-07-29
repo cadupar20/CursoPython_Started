@@ -326,3 +326,27 @@ print(x)
 arr = np.array([-1, 0, 1])
 newarr = arr.astype(bool) # define un array de booleanos a partir de un array de 0 y 1
 print(newarr) # Output: [ True False  True]
+
+"""
+Distribución Normal de probabilidad en numpy
+============================================
+3 parametros:
+loc - (Medio) donde existe el pico de la campana.
+scale - (desviación estándar) qué tan plana debe ser la distribución del gráfico.
+size: la forma de la matriz devuelta.
+"""
+from numpy import random
+x = random.normal(loc=1, scale=2, size=(2, 3)) #Genera una distribución normal aleatoria de tamaño 2x3 con media en 1 y desviación estándar de 2
+print(x)
+"""
+[[ 2.33027124  2.35728816 -1.64168177]
+ [-0.40778729  1.44777538 -0.73707873]]
+"""
+
+x = random.normal(size=(2, 3)) #Genera una distribución normal aleatoria de tamaño 2x3
+print(x)
+"""
+[[ 0.8579759   1.8409915   0.86296086]
+ [-0.49221627 -1.59730506 -1.95706239]]
+ """
+ 
